@@ -15,7 +15,7 @@ builder.Services.AddAuthentication(options =>
             options.DefaultChallengeScheme = CloudFoundryDefaults.AuthenticationScheme;
         })
         .AddCookie(options => options.AccessDeniedPath = new PathString("/Home/AccessDenied"))
-        .AddCloudFoundryOAuth(builder.Configuration);
+        .AddCloudFoundryOpenIdConnect(builder.Configuration);
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy("read", policy => policy.RequireClaim("scope", "sampleapi.read"))
     .AddPolicy("write", policy => policy.RequireClaim("scope", "sampleapi.write"));
