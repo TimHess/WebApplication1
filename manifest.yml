@@ -1,0 +1,18 @@
+version: 1
+applications:
+- buildpack: dotnet_core_buildpack
+  name: MigrateClientApp
+  random-route: false
+  services:
+  - sampleSSOService
+  stack: cflinuxfs4
+  env:
+    ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+    DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+    DOTNET_NOLOGO: "true"
+    # Configure the SSO binding, see https://techdocs.broadcom.com/us/en/vmware-tanzu/platform-services/single-sign-on-for-tanzu/1-16/sso-tanzu/index.html for details.
+    GRANT_TYPE: authorization_code, client_credentials
+    SSO_AUTHORITIES: uaa.resource, sampleapi.read
+    SSO_IDENTITY_PROVIDERS: steeltoe-uaa
+    SSO_SCOPES: openid, profile, sampleapi.read
+    SSO_SHOW_ON_HOME_PAGE: "true"  
